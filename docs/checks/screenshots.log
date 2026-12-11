@@ -20,5 +20,13 @@ docs/screenshots/13-state-loading.png     188462  AC4 状态帧：加载中（�
 docs/screenshots/14-state-error.png       180058  AC4 状态帧：加载失败（错误码 SOP_TODO_FETCH_FAILED + 重试按钮）
 docs/screenshots/15-state-overdue-zero.png    179382  AC4 状态帧：逾期分段为 0（角标 0 + 文案「逾期已清零」）
 docs/screenshots/16-contrast-check.png    264587  对比度自检画板：12 组配色，最小余量 1.06x
+docs/screenshots/17-board-file-today.png    385902  独立静态画板文件 board-today.html（今日分段，角标 6 = DOM 6 行，无脚本）
+docs/screenshots/18-board-file-overdue.png    357140  独立静态画板文件 board-overdue.html（逾期分段，角标 5 = DOM 5 行，无脚本）
+docs/screenshots/19-board-file-week.png    469757  独立静态画板文件 board-week.html（本周分段，角标 8 = DOM 8 行，无脚本）
+docs/screenshots/20-board-file-all.png   1155859  独立静态画板文件 board-all.html（全部分段，角标 24 = DOM 24 行，无脚本）
+docs/screenshots/21-frame-empty-today.png    141422  独立静态状态帧 state-empty.html（今日已清空，data-state=empty-today，无脚本）
+docs/screenshots/22-frame-loading.png     122203  独立静态状态帧 state-loading.html（加载中，data-state=loading，无脚本）
+docs/screenshots/23-frame-error.png       139198  独立静态状态帧 state-error.html（加载失败，data-state=error，无脚本）
+docs/screenshots/24-frame-overdue-zero.png    141656  独立静态状态帧 state-overdue-zero.html（逾期为 0，data-state=empty-overdue，无脚本）
 
-合计 16 张，5828172 字节（5.56 MB）
+合计 24 张，8741309 字节（8.34 MB）

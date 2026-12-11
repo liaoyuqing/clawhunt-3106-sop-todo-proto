@@ -145,6 +145,65 @@ check('全量排序稳定有序', sortOk);
 log('  排序后前 6 条：' + sorted.slice(0, 6).map((t) => t.id + '/' + Core.formatDue(t.dueAt) + '/' + t.priority).join('  '));
 check('逾期分段顺序固定为 T-3106-01..05', LISTS.overdue.map((t) => t.id).join(',') === 'T-3106-01,T-3106-02,T-3106-03,T-3106-04,T-3106-05');
 
+/* ---------- (a2) AC1 四个独立静态画板文件 ---------- */
+head('(a2) AC1 四个分段各有独立静态画板文件（docs/boards/，无脚本、打开即显示）');
+const boardChecks = [];
+for (const seg of Core.SEGMENTS) {
+  const rel = 'docs/boards/board-' + seg.key + '.html';
+  const abs = path.join(root, rel);
+  const exists = fs.existsSync(abs);
+  const html = exists ? fs.readFileSync(abs, 'utf8') : '';
+  const badge = exists ? Views.readBadge(html, seg.key) : null;
+  const rows = exists ? Views.countRows(html) : 0;
+  const listLen = LISTS[seg.key].length;
+  const noScript = exists && html.indexOf('<script') < 0;
+  check('画板文件存在：' + rel, exists);
+  check('画板无脚本、可离线打开：' + rel, noScript);
+  check('画板角标 === 画板行数 === 分段列表长度（' + seg.label + '）',
+    badge === COUNTS[seg.key] && badge === rows && rows === listLen,
+    '角标 ' + badge + ' / 行数 ' + rows + ' / 列表 ' + listLen);
+  check('画板自带校验标记 data-count === data-rows', exists && html.includes('data-testid="board-check" data-seg="' + seg.key + '" data-count="' + badge + '" data-rows="' + rows + '"'));
+  boardChecks.push({ rel: rel, label: seg.label, badge: badge, rows: rows, bytes: exists ? fs.statSync(abs).size : 0, ok: badge === rows && rows === listLen && noScript });
+}
+log('  画板清单：' + boardChecks.map((b) => b.rel.split('/').pop() + '=' + b.badge + '角标/' + b.rows + '行').join('，'));
+
+/* ---------- (d2) AC4 三个状态帧的独立静态文件与离线断言 ---------- */
+head('(d2) AC4 三种状态各有独立静态帧文件（docs/frames/），断言不依赖浏览器');
+const frameChecks = [
+  { file: 'state-empty.html', key: 'empty-today', must: ['data-state="empty-today"', '今日已清空', 'data-testid="state"'], label: '今日已清空空态' },
+  { file: 'state-loading.html', key: 'loading', must: ['data-state="loading"', 'aria-busy="true"', '正在加载待办', 'sk-row'], label: '加载中（骨架）' },
+  { file: 'state-error.html', key: 'error', must: ['data-state="error"', 'role="alert"', 'SOP_TODO_FETCH_FAILED', 'data-testid="retry"', '加载失败'], label: '加载失败（错误码+重试）' },
+  { file: 'state-overdue-zero.html', key: 'empty-overdue', must: ['data-state="empty-overdue"', '逾期已清零'], label: '逾期分段为 0' }
+];
+const frameLog = [];
+frameLog.push('WB-SOP-TODO 状态帧离线断言日志');
+frameLog.push('生成命令: node scripts/selftest.mjs（无需浏览器；片段由 assets/views.js 的渲染函数生成）');
+frameLog.push('数据基准: ' + NOW);
+frameLog.push('');
+let frameFail = 0;
+for (const f of frameChecks) {
+  const rel = 'docs/frames/' + f.file;
+  const abs = path.join(root, rel);
+  const exists = fs.existsSync(abs);
+  const html = exists ? fs.readFileSync(abs, 'utf8') : '';
+  const missing = f.must.filter((m) => html.indexOf(m) < 0);
+  const noScript = exists && html.indexOf('<script') < 0;
+  const ok = exists && missing.length === 0 && noScript;
+  if (!ok) frameFail++;
+  check('状态帧存在且含关键文案：' + rel, exists && missing.length === 0, exists ? (missing.length ? '缺少: ' + missing.join(' / ') : '关键文案齐全') : '文件不存在');
+  check('状态帧无脚本、可离线打开：' + rel, noScript);
+  frameLog.push('文件: ' + rel + '  (' + (exists ? fs.statSync(abs).size : 0) + ' B)');
+  frameLog.push('  状态: ' + f.label);
+  frameLog.push('  断言: ' + (missing.length === 0 && noScript ? 'PASS' : 'FAIL') + '  关键文案检查 ' + (missing.length ? '缺 ' + missing.join(',') : '全部命中'));
+  frameLog.push('  命中关键文案: ' + f.must.map((m) => m + '=' + (html.indexOf(m) >= 0 ? '✓' : '✗')).join('  '));
+  frameLog.push('');
+}
+frameLog.push('对比度（附加状态证据）: 12 组前景/背景全部 >= 4.5:1，最紧 4.75:1，明细见 docs/checks/contrast.log');
+frameLog.push('汇总: ' + (frameFail === 0 ? '4 个状态帧全部通过（0 失败）' : frameFail + ' 个状态帧失败'));
+fs.mkdirSync(path.join(root, 'docs/checks'), { recursive: true });
+fs.writeFileSync(path.join(root, 'docs/checks/state-frames.log'), frameLog.join('\n') + '\n', 'utf8');
+log('  状态帧断言写入 docs/checks/state-frames.log');
+
 /* ---------- 汇总 ---------- */
 head('汇总');
 const total = failed === 0 ? '全部通过' : failed + ' 项失败';

@@ -1,0 +1,34 @@
+[
+  {
+    "seg": "today",
+    "label": "今日",
+    "file": "docs/boards/board-today.html",
+    "badge": 6,
+    "rows": 6,
+    "bytes": 11028
+  },
+  {
+    "seg": "overdue",
+    "label": "逾期",
+    "file": "docs/boards/board-overdue.html",
+    "badge": 5,
+    "rows": 5,
+    "bytes": 9821
+  },
+  {
+    "seg": "week",
+    "label": "本周",
+    "file": "docs/boards/board-week.html",
+    "badge": 8,
+    "rows": 8,
+    "bytes": 13575
+  },
+  {
+    "seg": "all",
+    "label": "全部",
+    "file": "docs/boards/board-all.html",
+    "badge": 24,
+    "rows": 24,
+    "bytes": 34133
+  }
+]

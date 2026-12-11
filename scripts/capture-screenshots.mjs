@@ -204,6 +204,41 @@ try {
   await page.setContent(board, { waitUntil: 'load' });
   await shot(page, '16-contrast-check.png', '对比度自检画板：' + THEMES.length + ' 组配色，最小余量 ' + worst.toFixed(2) + 'x', { fullPage: true });
 
+  /* --- 第二轮：四个独立静态画板文件截图（docs/boards/，无脚本） --- */
+  const boardFiles = [
+    ['17-board-file-today.png', 'today', 'board-today.html', '今日'],
+    ['18-board-file-overdue.png', 'overdue', 'board-overdue.html', '逾期'],
+    ['19-board-file-week.png', 'week', 'board-week.html', '本周'],
+    ['20-board-file-all.png', 'all', 'board-all.html', '全部']
+  ];
+  for (const [file, seg, boardName, label] of boardFiles) {
+    const url = pathToFileURL(path.join(root, 'docs/boards', boardName)).href;
+    await page.goto(url, { waitUntil: 'load' });
+    await page.waitForSelector('[data-testid="board-check"]', { timeout: 15000 });
+    const count = await page.getAttribute('[data-testid="board-check"]', 'data-count');
+    const rowsAttr = await page.getAttribute('[data-testid="board-check"]', 'data-rows');
+    const domRows = await page.locator('[data-testid="todo-row"]').count();
+    if (String(count) !== String(domRows) || String(rowsAttr) !== String(domRows)) {
+      throw new Error(boardName + ' 角标 ' + count + ' / 标记行数 ' + rowsAttr + ' / DOM 行数 ' + domRows + ' 不一致');
+    }
+    await shot(page, file, '独立静态画板文件 ' + boardName + '（' + label + '分段，角标 ' + count + ' = DOM ' + domRows + ' 行，无脚本）', { fullPage: true });
+  }
+
+  /* --- 第二轮：三个状态帧 + 逾期为 0 的独立静态帧截图（docs/frames/，无脚本） --- */
+  const frameFiles = [
+    ['21-frame-empty-today.png', 'state-empty.html', 'empty-today', '今日已清空'],
+    ['22-frame-loading.png', 'state-loading.html', 'loading', '加载中'],
+    ['23-frame-error.png', 'state-error.html', 'error', '加载失败'],
+    ['24-frame-overdue-zero.png', 'state-overdue-zero.html', 'empty-overdue', '逾期为 0']
+  ];
+  for (const [file, frameName, stateKey, label] of frameFiles) {
+    const url = pathToFileURL(path.join(root, 'docs/frames', frameName)).href;
+    await page.goto(url, { waitUntil: 'load' });
+    const state = await page.getAttribute('[data-testid="state"]', 'data-state');
+    if (state !== stateKey) throw new Error(frameName + ' 期望 data-state=' + stateKey + '，实际 ' + state);
+    await shot(page, file, '独立静态状态帧 ' + frameName + '（' + label + '，data-state=' + state + '，无脚本）', { fullPage: true });
+  }
+
   console.log('\n共生成 ' + rows.length + ' 张 PNG。');
 } finally {
   await browser.close();

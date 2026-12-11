@@ -1,0 +1,26 @@
+WB-SOP-TODO 状态帧离线断言日志
+生成命令: node scripts/selftest.mjs（无需浏览器；片段由 assets/views.js 的渲染函数生成）
+数据基准: 2026-12-11T10:00:00+08:00
+
+文件: docs/frames/state-empty.html  (2206 B)
+  状态: 今日已清空空态
+  断言: PASS  关键文案检查 全部命中
+  命中关键文案: data-state="empty-today"=✓  今日已清空=✓  data-testid="state"=✓
+
+文件: docs/frames/state-loading.html  (2584 B)
+  状态: 加载中（骨架）
+  断言: PASS  关键文案检查 全部命中
+  命中关键文案: data-state="loading"=✓  aria-busy="true"=✓  正在加载待办=✓  sk-row=✓
+
+文件: docs/frames/state-error.html  (2135 B)
+  状态: 加载失败（错误码+重试）
+  断言: PASS  关键文案检查 全部命中
+  命中关键文案: data-state="error"=✓  role="alert"=✓  SOP_TODO_FETCH_FAILED=✓  data-testid="retry"=✓  加载失败=✓
+
+文件: docs/frames/state-overdue-zero.html  (2068 B)
+  状态: 逾期分段为 0
+  断言: PASS  关键文案检查 全部命中
+  命中关键文案: data-state="empty-overdue"=✓  逾期已清零=✓
+
+对比度（附加状态证据）: 12 组前景/背景全部 >= 4.5:1，最紧 4.75:1，明细见 docs/checks/contrast.log
+汇总: 4 个状态帧全部通过（0 失败）

@@ -83,6 +83,36 @@ WB-SOP-TODO 自检报告（纯逻辑 + HTML 渲染，无需浏览器）
   排序后前 6 条：T-3106-01/12-08 18:00/high  T-3106-02/12-09 12:00/high  T-3106-03/12-10 09:30/medium  T-3106-04/12-10 20:00/medium  T-3106-05/12-11 08:15/high  T-3106-06/12-11 11:30/medium
   PASS  逾期分段顺序固定为 T-3106-01..05
 
+== (a2) AC1 四个分段各有独立静态画板文件（docs/boards/，无脚本、打开即显示） ==
+  PASS  画板文件存在：docs/boards/board-today.html
+  PASS  画板无脚本、可离线打开：docs/boards/board-today.html
+  PASS  画板角标 === 画板行数 === 分段列表长度（今日）  |  角标 6 / 行数 6 / 列表 6
+  PASS  画板自带校验标记 data-count === data-rows
+  PASS  画板文件存在：docs/boards/board-overdue.html
+  PASS  画板无脚本、可离线打开：docs/boards/board-overdue.html
+  PASS  画板角标 === 画板行数 === 分段列表长度（逾期）  |  角标 5 / 行数 5 / 列表 5
+  PASS  画板自带校验标记 data-count === data-rows
+  PASS  画板文件存在：docs/boards/board-week.html
+  PASS  画板无脚本、可离线打开：docs/boards/board-week.html
+  PASS  画板角标 === 画板行数 === 分段列表长度（本周）  |  角标 8 / 行数 8 / 列表 8
+  PASS  画板自带校验标记 data-count === data-rows
+  PASS  画板文件存在：docs/boards/board-all.html
+  PASS  画板无脚本、可离线打开：docs/boards/board-all.html
+  PASS  画板角标 === 画板行数 === 分段列表长度（全部）  |  角标 24 / 行数 24 / 列表 24
+  PASS  画板自带校验标记 data-count === data-rows
+  画板清单：board-today.html=6角标/6行，board-overdue.html=5角标/5行，board-week.html=8角标/8行，board-all.html=24角标/24行
+
+== (d2) AC4 三种状态各有独立静态帧文件（docs/frames/），断言不依赖浏览器 ==
+  PASS  状态帧存在且含关键文案：docs/frames/state-empty.html  |  关键文案齐全
+  PASS  状态帧无脚本、可离线打开：docs/frames/state-empty.html
+  PASS  状态帧存在且含关键文案：docs/frames/state-loading.html  |  关键文案齐全
+  PASS  状态帧无脚本、可离线打开：docs/frames/state-loading.html
+  PASS  状态帧存在且含关键文案：docs/frames/state-error.html  |  关键文案齐全
+  PASS  状态帧无脚本、可离线打开：docs/frames/state-error.html
+  PASS  状态帧存在且含关键文案：docs/frames/state-overdue-zero.html  |  关键文案齐全
+  PASS  状态帧无脚本、可离线打开：docs/frames/state-overdue-zero.html
+  状态帧断言写入 docs/checks/state-frames.log
+
 == 汇总 ==
   断言结果：全部通过（失败 0 项）
   分段角标：today=6 overdue=5 week=8 all=24

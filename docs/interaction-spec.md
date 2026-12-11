@@ -143,3 +143,23 @@
 - 5 条逾期（T-3106-01..05），分别显示「已逾期 2 天 16 小时」「1 天 22 小时」「1 天」「14 小时」「1 小时 45 分」。
 - 12 条含必填表单（`hasRequiredForm=true`，带 `需填表` 标签），12 条无表单。
 - 所有时间文案由 `dueAt` 与固定基准时间计算得出，不是写死的字符串。
+
+## 9. 独立静态画板与状态帧（第二轮返修新增）
+
+为了满足「四个分段各有画板」与「三种状态各一帧」的静态交付要求，仓库把渲染函数的输出落成独立文件，均不含脚本、可直接打开：
+
+| 文件 | 分段/状态 | 角标与行数 |
+| --- | --- | --- |
+| `docs/boards/board-today.html` | 今日 | 6 / 6 |
+| `docs/boards/board-overdue.html` | 逾期 | 5 / 5（每行含已逾期时长） |
+| `docs/boards/board-week.html` | 本周 | 8 / 8 |
+| `docs/boards/board-all.html` | 全部 | 24 / 24 |
+| `docs/frames/state-empty.html` | 今日已清空 | data-state=empty-today |
+| `docs/frames/state-loading.html` | 加载中 | data-state=loading + aria-busy |
+| `docs/frames/state-error.html` | 加载失败 | data-state=error + 错误码 + 重试 |
+| `docs/frames/state-overdue-zero.html` | 逾期为 0 | data-state=empty-overdue |
+
+- 生成方式：`node scripts/build-boards.mjs`，调用 `assets/views.js` 的同一套渲染函数，不复制手写 HTML；数据变更后重跑即可。
+- 每个画板带 `data-testid="board-check" data-count="角标" data-rows="行数"` 校验标记，测试断言角标 === 行数 === 分段列表长度。
+- 离线证据：`node scripts/selftest.mjs` 新增 (a2)/(d2) 两段，直接读上述文件断言，结果写入 `docs/checks/selftest.log` 与 `docs/checks/state-frames.log`；`tests/boards.test.cjs` 在 `node --test tests/` 中重复同一组断言。
+- 截图只是视觉佐证（`17`-`24`），不是 AC1/AC4 的唯一证据；不装浏览器的环境也能完成核验。

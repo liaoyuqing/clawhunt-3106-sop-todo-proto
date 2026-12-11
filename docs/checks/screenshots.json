@@ -78,5 +78,45 @@
     "file": "docs/screenshots/16-contrast-check.png",
     "bytes": 264587,
     "desc": "对比度自检画板：12 组配色，最小余量 1.06x"
+  },
+  {
+    "file": "docs/screenshots/17-board-file-today.png",
+    "bytes": 385902,
+    "desc": "独立静态画板文件 board-today.html（今日分段，角标 6 = DOM 6 行，无脚本）"
+  },
+  {
+    "file": "docs/screenshots/18-board-file-overdue.png",
+    "bytes": 357140,
+    "desc": "独立静态画板文件 board-overdue.html（逾期分段，角标 5 = DOM 5 行，无脚本）"
+  },
+  {
+    "file": "docs/screenshots/19-board-file-week.png",
+    "bytes": 469757,
+    "desc": "独立静态画板文件 board-week.html（本周分段，角标 8 = DOM 8 行，无脚本）"
+  },
+  {
+    "file": "docs/screenshots/20-board-file-all.png",
+    "bytes": 1155859,
+    "desc": "独立静态画板文件 board-all.html（全部分段，角标 24 = DOM 24 行，无脚本）"
+  },
+  {
+    "file": "docs/screenshots/21-frame-empty-today.png",
+    "bytes": 141422,
+    "desc": "独立静态状态帧 state-empty.html（今日已清空，data-state=empty-today，无脚本）"
+  },
+  {
+    "file": "docs/screenshots/22-frame-loading.png",
+    "bytes": 122203,
+    "desc": "独立静态状态帧 state-loading.html（加载中，data-state=loading，无脚本）"
+  },
+  {
+    "file": "docs/screenshots/23-frame-error.png",
+    "bytes": 139198,
+    "desc": "独立静态状态帧 state-error.html（加载失败，data-state=error，无脚本）"
+  },
+  {
+    "file": "docs/screenshots/24-frame-overdue-zero.png",
+    "bytes": 141656,
+    "desc": "独立静态状态帧 state-overdue-zero.html（逾期为 0，data-state=empty-overdue，无脚本）"
   }
 ]
