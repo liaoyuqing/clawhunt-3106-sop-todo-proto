@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>员工工作台 · SOP 待办（WB-SOP-TODO）</title>
+<meta name="description" content="会员空间平台员工工作台 SOP 待办列表可点击原型：今日/逾期/本周/全部分段、筛选、勾选完成、转交、延期申请。">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-seg="today" data-ui-state="ready">
+
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><span class="brand-mark">MS</span><span class="brand-name">会员空间平台</span></div>
+    <div class="topbar-right">
+      <span class="env">员工工作台</span>
+      <span class="me">林向阳 · 会员运营</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="crumbs">员工工作台 / SOP 工作台 / SOP 待办</div>
+
+    <div class="page-head">
+      <div>
+        <h1>SOP 待办</h1>
+        <p class="page-sub">路径 <code>/sop/todos</code> · 数据基准 <span>2026-12-11 10:00 周五</span> · 样例数据均为虚构</p>
+      </div>
+      <div class="page-head-right"><span id="list-title" class="chip-count">今日待办</span></div>
+    </div>
+
+    <section id="page-list">
+      <div id="tabs" role="tablist" aria-label="待办分段"></div>
+      <div id="filters"></div>
+      <div id="list" class="list-card" aria-live="polite"></div>
+    </section>
+
+    <section id="page-exec" hidden></section>
+  </main>
+
+  <div class="devbar" data-testid="devbar">
+    <span class="devbar-t">原型状态预览（评审用，不影响真实交互）：</span>
+    <button type="button" data-act="dev" data-dev="normal">正常列表</button>
+    <button type="button" data-act="dev" data-dev="loading">加载中</button>
+    <button type="button" data-act="dev" data-dev="error">报错</button>
+    <button type="button" data-act="dev" data-dev="today-clear">今日已清空</button>
+    <button type="button" data-act="dev" data-dev="overdue-clear">逾期为 0</button>
+    <span class="devbar-t">数据基准 2026-12-11 10:00（周五）</span>
+  </div>
+
+  <footer class="foot">
+    本页为可点击原型，数据全部虚构，无后端与真实接口；交互说明见 docs/interaction-spec.md
+  </footer>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" aria-live="polite"></div>
+
+<script src="assets/core.js"></script>
+<script src="assets/views.js"></script>
+<script src="assets/mock-data.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

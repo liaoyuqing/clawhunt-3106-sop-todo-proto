@@ -1,0 +1,24 @@
+WB-SOP-TODO 截图清单
+生成命令: node scripts/capture-screenshots.mjs
+视口: 1440x960, deviceScaleFactor 2, locale zh-CN, timezone Asia/Shanghai
+页面: index.html（file 协议直开，无服务端）
+
+文件                                             字节数  说明
+docs/screenshots/01-board-today.png       416941  今日分段画板：角标 6 = 列表 6 行（实测角标 6 / 渲染 6 行）
+docs/screenshots/02-board-overdue.png     386762  逾期分段画板：角标 5 = 列表 5 行，5 行均显示已逾期时长（实测角标 5 / 渲染 5 行）
+docs/screenshots/03-board-week.png        501899  本周分段画板：角标 8 = 列表 8 行（实测角标 8 / 渲染 8 行）
+docs/screenshots/04-board-all.png        1187950  全部分段画板：角标 24 = 列表 24 行（实测角标 24 / 渲染 24 行）
+docs/screenshots/05-modal-transfer.png    454635  转交弹窗：选择员工 + 原因必填，原因为空时「确认转交」禁用（实测 disabled=true）
+docs/screenshots/06-modal-transfer-filled.png    453892  转交弹窗：选择「陆清和」并填写原因后按钮可用（实测 disabled=false）
+docs/screenshots/07-modal-defer.png       456783  延期申请弹窗：新的截止时间 + 延期原因，原因为空时「提交延期申请」禁用
+docs/screenshots/08-modal-defer-filled.png    451248  延期申请弹窗：填写新截止时间 2026-12-15 10:00 与原因后按钮可用
+docs/screenshots/09-row-deferred.png       50688  延期提交后该行状态变为「延期待批」（申请延至 12-15 10:00）
+docs/screenshots/10-appendix-execute-page.png    221681  附录屏 AC3：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=#/sop/todos/T-3106-07/execute），待办未完成
+docs/screenshots/11-appendix-execute-required.png    230896  附录屏 AC3：执行页必填项未填写时提交被拒，逐项提示「回访方式为必填项；续约意向为必填项；回访纪要为必填项」
+docs/screenshots/12-state-empty-today.png    202308  AC4 状态帧：今日已清空（角标 0 + 空态文案「今日已清空」）
+docs/screenshots/13-state-loading.png     188462  AC4 状态帧：加载中（骨架行 + 「正在加载待办」+ aria-busy）
+docs/screenshots/14-state-error.png       180058  AC4 状态帧：加载失败（错误码 SOP_TODO_FETCH_FAILED + 重试按钮）
+docs/screenshots/15-state-overdue-zero.png    179382  AC4 状态帧：逾期分段为 0（角标 0 + 文案「逾期已清零」）
+docs/screenshots/16-contrast-check.png    264587  对比度自检画板：12 组配色，最小余量 1.06x
+
+合计 16 张，5828172 字节（5.56 MB）

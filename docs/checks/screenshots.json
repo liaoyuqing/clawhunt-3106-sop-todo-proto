@@ -1,0 +1,82 @@
+[
+  {
+    "file": "docs/screenshots/01-board-today.png",
+    "bytes": 416941,
+    "desc": "今日分段画板：角标 6 = 列表 6 行（实测角标 6 / 渲染 6 行）"
+  },
+  {
+    "file": "docs/screenshots/02-board-overdue.png",
+    "bytes": 386762,
+    "desc": "逾期分段画板：角标 5 = 列表 5 行，5 行均显示已逾期时长（实测角标 5 / 渲染 5 行）"
+  },
+  {
+    "file": "docs/screenshots/03-board-week.png",
+    "bytes": 501899,
+    "desc": "本周分段画板：角标 8 = 列表 8 行（实测角标 8 / 渲染 8 行）"
+  },
+  {
+    "file": "docs/screenshots/04-board-all.png",
+    "bytes": 1187950,
+    "desc": "全部分段画板：角标 24 = 列表 24 行（实测角标 24 / 渲染 24 行）"
+  },
+  {
+    "file": "docs/screenshots/05-modal-transfer.png",
+    "bytes": 454635,
+    "desc": "转交弹窗：选择员工 + 原因必填，原因为空时「确认转交」禁用（实测 disabled=true）"
+  },
+  {
+    "file": "docs/screenshots/06-modal-transfer-filled.png",
+    "bytes": 453892,
+    "desc": "转交弹窗：选择「陆清和」并填写原因后按钮可用（实测 disabled=false）"
+  },
+  {
+    "file": "docs/screenshots/07-modal-defer.png",
+    "bytes": 456783,
+    "desc": "延期申请弹窗：新的截止时间 + 延期原因，原因为空时「提交延期申请」禁用"
+  },
+  {
+    "file": "docs/screenshots/08-modal-defer-filled.png",
+    "bytes": 451248,
+    "desc": "延期申请弹窗：填写新截止时间 2026-12-15 10:00 与原因后按钮可用"
+  },
+  {
+    "file": "docs/screenshots/09-row-deferred.png",
+    "bytes": 50688,
+    "desc": "延期提交后该行状态变为「延期待批」（申请延至 12-15 10:00）"
+  },
+  {
+    "file": "docs/screenshots/10-appendix-execute-page.png",
+    "bytes": 221681,
+    "desc": "附录屏 AC3：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=#/sop/todos/T-3106-07/execute），待办未完成"
+  },
+  {
+    "file": "docs/screenshots/11-appendix-execute-required.png",
+    "bytes": 230896,
+    "desc": "附录屏 AC3：执行页必填项未填写时提交被拒，逐项提示「回访方式为必填项；续约意向为必填项；回访纪要为必填项」"
+  },
+  {
+    "file": "docs/screenshots/12-state-empty-today.png",
+    "bytes": 202308,
+    "desc": "AC4 状态帧：今日已清空（角标 0 + 空态文案「今日已清空」）"
+  },
+  {
+    "file": "docs/screenshots/13-state-loading.png",
+    "bytes": 188462,
+    "desc": "AC4 状态帧：加载中（骨架行 + 「正在加载待办」+ aria-busy）"
+  },
+  {
+    "file": "docs/screenshots/14-state-error.png",
+    "bytes": 180058,
+    "desc": "AC4 状态帧：加载失败（错误码 SOP_TODO_FETCH_FAILED + 重试按钮）"
+  },
+  {
+    "file": "docs/screenshots/15-state-overdue-zero.png",
+    "bytes": 179382,
+    "desc": "AC4 状态帧：逾期分段为 0（角标 0 + 文案「逾期已清零」）"
+  },
+  {
+    "file": "docs/screenshots/16-contrast-check.png",
+    "bytes": 264587,
+    "desc": "对比度自检画板：12 组配色，最小余量 1.06x"
+  }
+]

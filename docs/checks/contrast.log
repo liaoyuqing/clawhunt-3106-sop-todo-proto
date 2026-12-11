@@ -1,0 +1,16 @@
+WB-SOP-TODO 配色对比度自检（WCAG 2.1 AA）
+
+PASS  16.91:1  (阈值 4.5:1)  #1A1D21 on #FFFFFF  正文 --text on 卡片白  — 待办标题、企业名、指派人
+PASS  8.97:1  (阈值 4.5:1)  #414A57 on #FFFFFF  次要文字 --text-2 on 卡片白  — 截止时间、步骤序号、剩余时间
+PASS  5.35:1  (阈值 4.5:1)  #5C6573 on #F2F4F7  弱化文字 --text-3 on 页面底  — 面包屑、表头、页脚说明
+PASS  5.89:1  (阈值 4.5:1)  #5C6573 on #FFFFFF  弱化文字 --text-3 on 卡片白  — 字段提示、选填标记
+PASS  5.75:1  (阈值 4.5:1)  #B42318 on #FDECEA  高优先级 --danger on --danger-weak  — 优先级高色标
+PASS  6.05:1  (阈值 4.5:1)  #8A4B08 on #FCF0E3  中优先级 --warn on --warn-weak  — 优先级中色标 / 需填表
+PASS  5.69:1  (阈值 4.5:1)  #146C43 on #E6F4EC  低优先级 --ok on --ok-weak  — 优先级低色标
+PASS  6.57:1  (阈值 4.5:1)  #B42318 on #FFFFFF  逾期时长 --danger on 卡片白  — 已逾期 x 天 y 小时
+PASS  6.39:1  (阈值 4.5:1)  #FFFFFF on #0B57D0  主按钮 #FFFFFF on --primary  — 确认转交 / 提交延期申请
+PASS  4.75:1  (阈值 4.5:1)  #5C6573 on #E3E7EE  禁用按钮 --text-3 on #E3E7EE  — 原因为空时的禁用提交按钮
+PASS  7.98:1  (阈值 4.5:1)  #0842A0 on #E8F0FE  延期待批 --primary-dark on --primary-weak  — 延期待批徽标
+PASS  6.39:1  (阈值 4.5:1)  #FFFFFF on #0B57D0  分段选中 #FFFFFF on --primary  — 选中的分段 Tab 与角标
+
+共 12 组，失败 0 组
