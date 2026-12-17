@@ -152,20 +152,20 @@ try {
     clip: { x: Math.max(0, box.x - 12), y: Math.max(0, box.y - 12), width: Math.min(1416, box.width + 24), height: box.height + 24 }
   });
 
-  /* --- AC3 附录屏：含必填表单的待办点击勾选 -> 执行页 --- */
+  /* --- AC3 静态佐证截图（真实操作过程见 docs/recordings/ 录屏）：含必填表单的待办点击勾选 -> 执行页 --- */
   await open(page, '#/sop/todos?seg=today', '[data-testid="todo-row"]');
   const before = await page.locator('[data-testid="todo-row"]').count();
   await page.click('[data-testid="todo-row"][data-id="T-3106-07"] .check-box'); // 点自绘勾选框（与真实用户点击路径一致）
   await page.waitForSelector('[data-testid="exec-page"]');
   const hash = await page.evaluate(() => location.hash);
   if (hash !== '#/sop/todos/T-3106-07/execute') throw new Error('勾选后应路由到执行页，实际 ' + hash);
-  await shot(page, '10-appendix-execute-page.png', '附录屏 AC3：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=' + hash + '），待办未完成', { fullPage: true });
+  await shot(page, '10-appendix-execute-page.png', 'AC3 静态佐证截图（操作过程见录屏）：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=' + hash + '），待办未完成', { fullPage: true });
 
   await page.click('[data-testid="exec-submit"]');
   await page.waitForSelector('[data-testid="exec-error"]:not([hidden])');
   const errText = (await page.textContent('[data-testid="exec-error"]')).trim();
   if (!errText) throw new Error('必填未填时应出现错误提示');
-  await shot(page, '11-appendix-execute-required.png', '附录屏 AC3：执行页必填项未填写时提交被拒，逐项提示「' + errText.slice(0, 40) + '」', { fullPage: true });
+  await shot(page, '11-appendix-execute-required.png', 'AC3 静态佐证截图（操作过程见录屏）：执行页必填项未填写时提交被拒，逐项提示「' + errText.slice(0, 40) + '」', { fullPage: true });
 
   /* --- AC4 三态 + 逾期为 0 --- */
   await open(page, '#/sop/todos?seg=today&scenario=today-clear', '[data-state="empty-today"]');

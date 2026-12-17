@@ -106,7 +106,7 @@
 
 ```
 点击「延期」→ 弹窗
-  新的截止时间*：datetime-local，默认当前截止时间
+  新的截止时间*：datetime-local，默认填原截止时间 + 2 天（计算自 `todo.dueAt`，不是原截止时间本身）
   延期原因*：文本域，≤200 字
   提交按钮初始禁用；两项都填才可点
 → 提交延期申请
@@ -124,8 +124,8 @@
 | 状态 | 触发 | 文案与元素 |
 | --- | --- | --- |
 | 今日已清空 | 今日分段无未完成待办（`?scenario=today-clear` 或勾完最后一条） | 「今日已清空」+ 说明 + 「查看逾期待办」「查看本周待办」；今日角标 0 |
-| 逾期已清零 | 逾期分段为 0（`?scenario=overdue-clear`） | 「逾期已清零」+ 「查看今日待办」；逾期角标 0 |
-| 加载中 | 首次进入 / `?state=loading` | 骨架行 6 条 + 「正在加载待办」+ `aria-busy="true"` |
+| 逾期已清零 | 逾期分段为 0（`?scenario=overdue-clear`） | 「逾期已清零」+ 「返回今日待办」；逾期角标 0 |
+| 加载中 | 首次进入 / `?state=loading` | 骨架行 5 条（`views.js` `renderLoading` 循环 5 次）+ 「正在加载待办」+ `aria-busy="true"` |
 | 加载失败 | `?state=error` | 「加载失败」+ 错误码 `SOP_TODO_FETCH_FAILED` + 「重试」按钮（重试回到正常列表） |
 
 页面底部「原型状态预览」条可直接切到五种帧（正常 / 加载中 / 报错 / 今日已清空 / 逾期为 0），方便评审逐帧核对，不影响真实交互逻辑。
@@ -144,7 +144,7 @@
 - 12 条含必填表单（`hasRequiredForm=true`，带 `需填表` 标签），12 条无表单。
 - 所有时间文案由 `dueAt` 与固定基准时间计算得出，不是写死的字符串。
 
-## 9. 独立静态画板与状态帧（第二轮返修新增）
+## 12. 独立静态画板与状态帧（第二轮返修新增）
 
 为了满足「四个分段各有画板」与「三种状态各一帧」的静态交付要求，仓库把渲染函数的输出落成独立文件，均不含脚本、可直接打开：
 
@@ -161,5 +161,18 @@
 
 - 生成方式：`node scripts/build-boards.mjs`，调用 `assets/views.js` 的同一套渲染函数，不复制手写 HTML；数据变更后重跑即可。
 - 每个画板带 `data-testid="board-check" data-count="角标" data-rows="行数"` 校验标记，测试断言角标 === 行数 === 分段列表长度。
-- 离线证据：`node scripts/selftest.mjs` 新增 (a2)/(d2) 两段，直接读上述文件断言，结果写入 `docs/checks/selftest.log` 与 `docs/checks/state-frames.log`；`tests/boards.test.cjs` 在 `node --test tests/` 中重复同一组断言。
+- 离线证据：`node scripts/selftest.mjs` 新增 (a2)/(d2) 两段，直接读上述文件断言，结果写入 `docs/checks/selftest.log` 与 `docs/checks/state-frames.log`；`tests/boards.test.cjs` 在 `npm test` 中重复同一组断言。
 - 截图只是视觉佐证（`17`-`24`），不是 AC1/AC4 的唯一证据；不装浏览器的环境也能完成核验。
+
+## 13. 操作录屏（第 1 次平台返修新增，AC3）
+
+真实操作录屏（有头 Chromium 真实打开 `index.html`，由 ffmpeg gdigrab 桌面采集）放在 `docs/recordings/`：
+
+| 文件 | 时长 | 字节 | 画面步骤（时间点为视频内大致位置） |
+| --- | --- | --- | --- |
+| `docs/recordings/3106-ac3-checkbox-required-form.mp4` | 15 秒（364 帧，25 fps，H.264，1660x900） | 406,660 | 0:00–0:02 今日列表，地址栏末尾 `#/sop/todos?seg=today`，今日角标 6、全部 24 → 0:02–0:04 鼠标移到 T-3106-07「续约意向回访：到期前 30 天首次触达」行（标题旁有「需填表」标签）并点击行首勾选框 → 0:04–0:07 地址栏变为 `#/sop/todos/T-3106-07/execute`，出现执行页横幅「该步骤含必填表单：在列表里勾选不会直接完成，必须在本页填写并提交。」与三个未填的必填项（回访方式、续约意向、回访纪要）→ 0:07–0:09 点击「← 返回 SOP 待办」回到今日列表，T-3106-07 仍在列表中、今日角标仍为 6（未被完成）→ 0:09–0:12 鼠标移到无「需填表」标签的 T-3106-08「活动物料准备：主视觉与桌卡清点」行并点击行首勾选框，行消失并出现完成 toast → 0:12–0:15 今日角标 6 → 5、全部 24 → 23、列表剩 5 行且 T-3106-07 仍在、仍待处理（无表单待办被直接完成的对照） |
+
+- 录屏为真实操作录屏：不是静态图拼接，鼠标移动与点击、路由变化、返回列表后的行与角标均在画面中可见。
+- 同名同值的机器可读快照：`docs/checks/ac3-recording.json`，含 probe（codec、宽高、帧率、帧数、时长、字节）、assertions（26 项全部 PASS）与 events。
+- 同值文本日志：`docs/checks/ac3-recording.log` 逐步骤记录时间、鼠标动作、`location.hash`、执行页/列表可见性、T-3106-07 状态 `status=pending / completedAt=null` 与 T-3106-08 的 `status=done`、今日角标读数；由 `scripts/record-ac3.mjs` 运行时自动写出（UTF-8 无 BOM）。其它已验收的交互说明见第 4 至第 11 节，本轮仅修正延期默认值、加载骨架行数、逾期清零按钮文案与章节编号。
+- 旧 PNG `docs/screenshots/10`-`11` 仅作为静态佐证保留，过程证据以本 MP4 录屏与文本日志为准。

@@ -1,0 +1,228 @@
+{
+  "video": "docs/recordings/3106-ac3-checkbox-required-form.mp4",
+  "generatedAt": "2026-12-17T04:23:39.283Z",
+  "capture": {
+    "method": "Chromium headed file:// prototype + ffmpeg gdigrab desktop region",
+    "drawMouse": true,
+    "fps": 25,
+    "region": {
+      "width": 1660,
+      "height": 900
+    }
+  },
+  "probe": {
+    "codec": "h264",
+    "width": 1660,
+    "height": 900,
+    "pixFmt": "yuv420p",
+    "fps": "25/1",
+    "frames": 364,
+    "duration": 15,
+    "bytes": 406660,
+    "container": "mov,mp4,m4a,3gp,3g2,mj2"
+  },
+  "assertions": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "ok": true,
+      "label": "今日列表 hash=#/sop/todos?seg=today"
+    },
+    {
+      "ok": true,
+      "label": "今日角标初始 6"
+    },
+    {
+      "ok": true,
+      "label": "T-3106-07 hasRequiredForm=true（含必填表单）"
+    },
+    {
+      "ok": true,
+      "label": "T-3106-07 行内可见「需填表」标签"
+    },
+    {
+      "ok": true,
+      "label": "T-3106-08 hasRequiredForm=false（无必填表单）"
+    },
+    {
+      "ok": true,
+      "label": "T-3106-08 行内无「需填表」标签"
+    },
+    {
+      "ok": true,
+      "label": "勾选后 location.hash=#/sop/todos/T-3106-07/execute"
+    },
+    {
+      "ok": true,
+      "label": "执行页可见、列表页隐藏"
+    },
+    {
+      "ok": true,
+      "label": "执行页横幅声明含必填表单，勾选不会直接完成"
+    },
+    {
+      "ok": true,
+      "label": "T-3106-07 仍为 status=pending / completedAt=null（未被完成）"
+    },
+    {
+      "ok": true,
+      "label": "今日计数仍为 6（待办未被完成）"
+    },
+    {
+      "ok": true,
+      "label": "执行页表单含必填字段（required + aria-required）数量 3"
+    },
+    {
+      "ok": true,
+      "label": "返回列表 hash=#/sop/todos?seg=today"
+    },
+    {
+      "ok": true,
+      "label": "返回后 T-3106-07 仍在 DOM，data-status=pending"
+    },
+    {
+      "ok": true,
+      "label": "返回后 T-3106-07 仍 status=pending / completedAt=null"
+    },
+    {
+      "ok": true,
+      "label": "返回后今日角标仍为 6（含必填表单未直接完成）"
+    },
+    {
+      "ok": true,
+      "label": "toast 提示已完成（实测「已完成：活动物料准备：主视觉与桌卡清点」）"
+    },
+    {
+      "ok": true,
+      "label": "T-3106-08 行已从列表移除"
+    },
+    {
+      "ok": true,
+      "label": "今日渲染行数 6→5、角标 6→5，两者一致"
+    },
+    {
+      "ok": true,
+      "label": "T-3106-08 status=done 且写入 completedAt"
+    },
+    {
+      "ok": true,
+      "label": "对照：T-3106-07 仍为 pending / completedAt=null 且仍在列表"
+    },
+    {
+      "ok": true,
+      "label": "ffprobe 可读（无错误）"
+    },
+    {
+      "ok": true,
+      "label": "视频为 H.264 真实画面 1660x900"
+    },
+    {
+      "ok": true,
+      "label": "时长 15 秒 > 3 秒"
+    },
+    {
+      "ok": true,
+      "label": "可解码帧数 364 > 0"
+    },
+    {
+      "ok": true,
+      "label": "ffprobe 容器字节数与文件大小一致：406660"
+    }
+  ],
+  "events": [
+    {
+      "at": "00:01.41",
+      "title": "今日列表已加载：地址 hash 为 #/sop/todos?seg=today，今日角标 6，可见 T-3106-07 与 T-3106-08 两行"
+    },
+    {
+      "at": "00:02.50",
+      "title": "鼠标悬停在 T-3106-07「续约意向回访：到期前 30 天首次触达」的标题行（标题旁有「需填表」标签），再移到行首自绘勾选框"
+    },
+    {
+      "at": "00:03.96",
+      "title": "点击 T-3106-07 勾选框后：浏览器地址栏 hash 变为 #/sop/todos/T-3106-07/execute，画面出现执行页（横幅「该步骤含必填表单：在列表里勾选不会直接完成，必须在本页填写并提交。」与必填表单），未进入完成态"
+    },
+    {
+      "at": "00:07.14",
+      "title": "点击执行页「← 返回 SOP 待办」回到今日列表（未填写、未提交），复核 T-3106-07 仍在列表且状态待处理、今日角标仍为 6"
+    },
+    {
+      "at": "00:09.70",
+      "title": "鼠标悬停 T-3106-08「活动物料准备：主视觉与桌卡清点」标题行（无「需填表」标签），移到该行行首勾选框并点击"
+    },
+    {
+      "at": "00:11.28",
+      "title": "勾选 T-3106-08 后：该行直接从今日列表消失（渲染行数 6 → 5），顶部今日角标从 6 变为 5，出现 toast「已完成：活动物料准备：主视觉与桌卡清点」，地址保持今日列表；T-3106-08 状态 done、写入 completedAt；T-3106-07 仍在列表未完成"
+    },
+    {
+      "at": "00:13.85",
+      "title": "收尾：保持画面在今日列表（今日角标 5、5 行，T-3106-07 可见且待处理）"
+    }
+  ],
+  "sourceState": {
+    "requiredFormTodo": {
+      "id": "T-3106-07",
+      "before": {
+        "id": "T-3106-07",
+        "title": "续约意向回访：到期前 30 天首次触达",
+        "hasRequiredForm": true,
+        "status": "pending",
+        "completedAt": null,
+        "completedVia": null,
+        "dueAt": "2026-12-11T13:00:00+08:00"
+      },
+      "atExecPage": {
+        "id": "T-3106-07",
+        "title": "续约意向回访：到期前 30 天首次触达",
+        "hasRequiredForm": true,
+        "status": "pending",
+        "completedAt": null,
+        "completedVia": null,
+        "dueAt": "2026-12-11T13:00:00+08:00"
+      },
+      "afterBackToList": {
+        "id": "T-3106-07",
+        "title": "续约意向回访：到期前 30 天首次触达",
+        "hasRequiredForm": true,
+        "status": "pending",
+        "completedAt": null,
+        "completedVia": null,
+        "dueAt": "2026-12-11T13:00:00+08:00"
+      },
+      "final": {
+        "id": "T-3106-07",
+        "title": "续约意向回访：到期前 30 天首次触达",
+        "hasRequiredForm": true,
+        "status": "pending",
+        "completedAt": null,
+        "completedVia": null,
+        "dueAt": "2026-12-11T13:00:00+08:00"
+      }
+    },
+    "directCompleteTodo": {
+      "id": "T-3106-08",
+      "before": {
+        "id": "T-3106-08",
+        "title": "活动物料准备：主视觉与桌卡清点",
+        "hasRequiredForm": false,
+        "status": "pending",
+        "completedAt": null,
+        "completedVia": null,
+        "dueAt": "2026-12-11T15:00:00+08:00"
+      },
+      "final": {
+        "id": "T-3106-08",
+        "title": "活动物料准备：主视觉与桌卡清点",
+        "hasRequiredForm": false,
+        "status": "done",
+        "completedAt": "2026-12-11T02:00:00.000Z",
+        "completedVia": "list-checkbox",
+        "dueAt": "2026-12-11T15:00:00+08:00"
+      }
+    }
+  },
+  "toast": "已完成：活动物料准备：主视觉与桌卡清点"
+}

@@ -47,12 +47,12 @@
   {
     "file": "docs/screenshots/10-appendix-execute-page.png",
     "bytes": 221681,
-    "desc": "附录屏 AC3：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=#/sop/todos/T-3106-07/execute），待办未完成"
+    "desc": "AC3 静态佐证截图（操作过程见录屏）：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=#/sop/todos/T-3106-07/execute），待办未完成"
   },
   {
     "file": "docs/screenshots/11-appendix-execute-required.png",
     "bytes": 230896,
-    "desc": "附录屏 AC3：执行页必填项未填写时提交被拒，逐项提示「回访方式为必填项；续约意向为必填项；回访纪要为必填项」"
+    "desc": "AC3 静态佐证截图（操作过程见录屏）：执行页必填项未填写时提交被拒，逐项提示「回访方式为必填项；续约意向为必填项；回访纪要为必填项」"
   },
   {
     "file": "docs/screenshots/12-state-empty-today.png",

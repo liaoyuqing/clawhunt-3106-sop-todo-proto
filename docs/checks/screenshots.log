@@ -13,8 +13,8 @@ docs/screenshots/06-modal-transfer-filled.png    453892  转交弹窗：选择�
 docs/screenshots/07-modal-defer.png       456783  延期申请弹窗：新的截止时间 + 延期原因，原因为空时「提交延期申请」禁用
 docs/screenshots/08-modal-defer-filled.png    451248  延期申请弹窗：填写新截止时间 2026-12-15 10:00 与原因后按钮可用
 docs/screenshots/09-row-deferred.png       50688  延期提交后该行状态变为「延期待批」（申请延至 12-15 10:00）
-docs/screenshots/10-appendix-execute-page.png    221681  附录屏 AC3：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=#/sop/todos/T-3106-07/execute），待办未完成
-docs/screenshots/11-appendix-execute-required.png    230896  附录屏 AC3：执行页必填项未填写时提交被拒，逐项提示「回访方式为必填项；续约意向为必填项；回访纪要为必填项」
+docs/screenshots/10-appendix-execute-page.png    221681  AC3 静态佐证截图（操作过程见录屏）：对含必填表单的 T-3106-07 点击勾选 -> 跳转执行页（hash=#/sop/todos/T-3106-07/execute），待办未完成
+docs/screenshots/11-appendix-execute-required.png    230896  AC3 静态佐证截图（操作过程见录屏）：执行页必填项未填写时提交被拒，逐项提示「回访方式为必填项；续约意向为必填项；回访纪要为必填项」
 docs/screenshots/12-state-empty-today.png    202308  AC4 状态帧：今日已清空（角标 0 + 空态文案「今日已清空」）
 docs/screenshots/13-state-loading.png     188462  AC4 状态帧：加载中（骨架行 + 「正在加载待办」+ aria-busy）
 docs/screenshots/14-state-error.png       180058  AC4 状态帧：加载失败（错误码 SOP_TODO_FETCH_FAILED + 重试按钮）

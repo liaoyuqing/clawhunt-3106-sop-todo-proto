@@ -1,0 +1,108 @@
+WB-SOP-TODO AC3 真实操作录屏 — 逐步实证（脚本运行时自动生成，UTF-8 无 BOM）
+生成命令: node scripts/record-ac3.mjs
+录制方式: 有头 Chromium 真实打开原型 index.html（file 协议，无服务端），ffmpeg gdigrab 采集浏览器窗口所在桌面区域
+浏览器窗口: outer=1660x900 at (0,0), inner=1644x805, dpr=1；采集区域: 1660x900 at (0,0), 25 fps, draw_mouse=1
+数据基准: 2026-12-11T10:00:00+08:00（原型内固定）
+录屏文件: docs/recordings/3106-ac3-checkbox-required-form.mp4
+
+[00:01.41] STEP 今日列表已加载：地址 hash 为 #/sop/todos?seg=today，今日角标 6，可见 T-3106-07 与 T-3106-08 两行
+          location.hash: #/sop/todos?seg=today
+          today badge: 6
+          rendered rows: 6
+          T-3106-07: {"id":"T-3106-07","title":"续约意向回访：到期前 30 天首次触达","hasRequiredForm":true,"status":"pending","completedAt":null,"completedVia":null,"dueAt":"2026-12-11T13:00:00+08:00"}
+          T-3106-08: {"id":"T-3106-08","title":"活动物料准备：主视觉与桌卡清点","hasRequiredForm":false,"status":"pending","completedAt":null,"completedVia":null,"dueAt":"2026-12-11T15:00:00+08:00"}
+          PASS 今日列表 hash=#/sop/todos?seg=today
+          PASS 今日角标初始 6
+          PASS T-3106-07 hasRequiredForm=true（含必填表单）
+          PASS T-3106-07 行内可见「需填表」标签
+          PASS T-3106-08 hasRequiredForm=false（无必填表单）
+          PASS T-3106-08 行内无「需填表」标签
+[00:02.50] STEP 鼠标悬停在 T-3106-07「续约意向回访：到期前 30 天首次触达」的标题行（标题旁有「需填表」标签），再移到行首自绘勾选框
+[00:03.96] STEP 点击 T-3106-07 勾选框后：浏览器地址栏 hash 变为 #/sop/todos/T-3106-07/execute，画面出现执行页（横幅「该步骤含必填表单：在列表里勾选不会直接完成，必须在本页填写并提交。」与必填表单），未进入完成态
+          location.hash: #/sop/todos/T-3106-07/execute
+          exec page visible: true
+          list hidden: true
+          banner: 该步骤含必填表单：在列表里勾选不会直接完成，必须在本页填写并提交。
+          T-3106-07: {"id":"T-3106-07","title":"续约意向回访：到期前 30 天首次触达","hasRequiredForm":true,"status":"pending","completedAt":null,"completedVia":null,"dueAt":"2026-12-11T13:00:00+08:00"}
+          segmentCounts.today (内存状态): 6
+          PASS 勾选后 location.hash=#/sop/todos/T-3106-07/execute
+          PASS 执行页可见、列表页隐藏
+          PASS 执行页横幅声明含必填表单，勾选不会直接完成
+          PASS T-3106-07 仍为 status=pending / completedAt=null（未被完成）
+          PASS 今日计数仍为 6（待办未被完成）
+          exec form: {"required":3,"height":246,"labels":["回访方式*","续约意向*","回访纪要*"]}
+          PASS 执行页表单含必填字段（required + aria-required）数量 3
+[00:07.14] STEP 点击执行页「← 返回 SOP 待办」回到今日列表（未填写、未提交），复核 T-3106-07 仍在列表且状态待处理、今日角标仍为 6
+          location.hash: #/sop/todos?seg=today
+          today badge: 6
+          T-3106-07 in DOM: 1
+          T-3106-07 row data-status: pending
+          T-3106-07: {"id":"T-3106-07","title":"续约意向回访：到期前 30 天首次触达","hasRequiredForm":true,"status":"pending","completedAt":null,"completedVia":null,"dueAt":"2026-12-11T13:00:00+08:00"}
+          PASS 返回列表 hash=#/sop/todos?seg=today
+          PASS 返回后 T-3106-07 仍在 DOM，data-status=pending
+          PASS 返回后 T-3106-07 仍 status=pending / completedAt=null
+          PASS 返回后今日角标仍为 6（含必填表单未直接完成）
+[00:09.70] STEP 鼠标悬停 T-3106-08「活动物料准备：主视觉与桌卡清点」标题行（无「需填表」标签），移到该行行首勾选框并点击
+[00:11.28] STEP 勾选 T-3106-08 后：该行直接从今日列表消失（渲染行数 6 → 5），顶部今日角标从 6 变为 5，出现 toast「已完成：活动物料准备：主视觉与桌卡清点」，地址保持今日列表；T-3106-08 状态 done、写入 completedAt；T-3106-07 仍在列表未完成
+          location.hash: #/sop/todos?seg=today
+          today badge: 5
+          rendered rows: 5
+          toast: 已完成：活动物料准备：主视觉与桌卡清点
+          T-3106-08: {"id":"T-3106-08","title":"活动物料准备：主视觉与桌卡清点","hasRequiredForm":false,"status":"done","completedAt":"2026-12-11T02:00:00.000Z","completedVia":"list-checkbox","dueAt":"2026-12-11T15:00:00+08:00"}
+          T-3106-07 still in DOM: 1
+          T-3106-07: {"id":"T-3106-07","title":"续约意向回访：到期前 30 天首次触达","hasRequiredForm":true,"status":"pending","completedAt":null,"completedVia":null,"dueAt":"2026-12-11T13:00:00+08:00"}
+          PASS toast 提示已完成（实测「已完成：活动物料准备：主视觉与桌卡清点」）
+          PASS T-3106-08 行已从列表移除
+          PASS 今日渲染行数 6→5、角标 6→5，两者一致
+          PASS T-3106-08 status=done 且写入 completedAt
+          PASS 对照：T-3106-07 仍为 pending / completedAt=null 且仍在列表
+[00:13.85] STEP 收尾：保持画面在今日列表（今日角标 5、5 行，T-3106-07 可见且待处理）
+
+== 关闭浏览器与 ffmpeg（q 正常结束） ==
+ffmpeg 退出码: 0
+
+== ffprobe 实测（可解码帧数、容器时长、编码、分辨率；由脚本运行时现算） ==
+  container: mov,mp4,m4a,3gp,3g2,mj2
+  codec: h264
+  width: 1660
+  height: 900
+  pixFmt: yuv420p
+  fps: 25/1
+  frames: 364
+  duration: 15
+  bytes: 406660
+          PASS ffprobe 可读（无错误）
+          PASS 视频为 H.264 真实画面 1660x900
+          PASS 时长 15 秒 > 3 秒
+          PASS 可解码帧数 364 > 0
+          PASS ffprobe 容器字节数与文件大小一致：406660
+
+== 断言汇总 ==
+PASS 今日列表 hash=#/sop/todos?seg=today
+PASS 今日角标初始 6
+PASS T-3106-07 hasRequiredForm=true（含必填表单）
+PASS T-3106-07 行内可见「需填表」标签
+PASS T-3106-08 hasRequiredForm=false（无必填表单）
+PASS T-3106-08 行内无「需填表」标签
+PASS 勾选后 location.hash=#/sop/todos/T-3106-07/execute
+PASS 执行页可见、列表页隐藏
+PASS 执行页横幅声明含必填表单，勾选不会直接完成
+PASS T-3106-07 仍为 status=pending / completedAt=null（未被完成）
+PASS 今日计数仍为 6（待办未被完成）
+PASS 执行页表单含必填字段（required + aria-required）数量 3
+PASS 返回列表 hash=#/sop/todos?seg=today
+PASS 返回后 T-3106-07 仍在 DOM，data-status=pending
+PASS 返回后 T-3106-07 仍 status=pending / completedAt=null
+PASS 返回后今日角标仍为 6（含必填表单未直接完成）
+PASS toast 提示已完成（实测「已完成：活动物料准备：主视觉与桌卡清点」）
+PASS T-3106-08 行已从列表移除
+PASS 今日渲染行数 6→5、角标 6→5，两者一致
+PASS T-3106-08 status=done 且写入 completedAt
+PASS 对照：T-3106-07 仍为 pending / completedAt=null 且仍在列表
+PASS ffprobe 可读（无错误）
+PASS 视频为 H.264 真实画面 1660x900
+PASS 时长 15 秒 > 3 秒
+PASS 可解码帧数 364 > 0
+PASS ffprobe 容器字节数与文件大小一致：406660
+共 26 项断言，PASS 26，FAIL 0
+RESULT: PASS
